@@ -1,42 +1,7 @@
 {
   "username": "jpranav0802",
-  "pulled_at": "2026-12-26T11:33:08.439794+00:00",
+  "pulled_at": "2026-12-27T11:40:49.020836+00:00",
   "days": [
-    {
-      "date": "2025-12-21",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-25",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-26",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-27",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-12-28",
       "count": 0,
@@ -1854,11 +1819,16 @@
     },
     {
       "date": "2026-12-26",
+      "count": 1,
+      "level": 2
+    },
+    {
+      "date": "2026-12-27",
       "count": 0,
       "level": 0
     }
   ],
-  "total": 228,
+  "total": 229,
   "current_streak": 0,
   "longest_streak": 89,
   "busiest_weekday": "Saturday"
