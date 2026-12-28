@@ -52,8 +52,10 @@ def parse(raw_html):
 def compute_stats(days):
     total = sum(d["count"] for d in days)
 
+    # Today isn't over yet, so an empty today doesn't end the streak.
+    finished = days[:-1] if days and days[-1]["count"] == 0 else days
     current_streak = 0
-    for d in reversed(days):
+    for d in reversed(finished):
         if d["count"] > 0:
             current_streak += 1
         else:

@@ -3,7 +3,8 @@
 
 Uses GitHub's pre-computed contributor-stats endpoint rather than walking
 commit history ourselves - much cheaper, but can return 202 (still
-computing) on a repo's first request, so we retry briefly. Some repos also
+computing) after a push, so we retry briefly. If it still isn't ready, we
+keep the last total instead of saving one that is too low. Some repos also
 return an empty body instead of [] - guarded against below.
 """
 import json
@@ -78,7 +79,7 @@ def fetch_contributor_stats(username, repo, token, retries=4):
             return resp.json() or []
         except ValueError:
             return []  # non-JSON body, treat as no data rather than crash
-    return []
+    return None  # GitHub is still counting
 
 
 def main():
@@ -91,6 +92,9 @@ def main():
 
     for repo in repo_names:
         contributors = fetch_contributor_stats(USERNAME, repo, token)
+        if contributors is None:
+            print(f"GitHub is still counting {repo} - keeping the last total")
+            return
         for c in contributors:
             author = c.get("author") or {}
             if author.get("login", "").lower() != USERNAME.lower():
