@@ -10,12 +10,17 @@ import httpx
 
 USERNAME = os.environ.get("GH_USERNAME")
 
+# These old games each contain a 3 MB copy of the p5.js library, which would
+# count as JavaScript written by me.
+SKIP_REPOS = {"Trex", "Trex-Runner", "Trex-runner-2"}
+
 LANGUAGES_QUERY = """
 query($login: String!, $after: String) {
   user(login: $login) {
     repositories(first: 50, after: $after, ownerAffiliations: OWNER, isFork: false) {
       pageInfo { hasNextPage endCursor }
       nodes {
+        name
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -55,6 +60,8 @@ def fetch_languages(username, token):
             raise SystemExit(f"GraphQL errors: {data['errors']}")
         repos = data["data"]["user"]["repositories"]
         for repo in repos["nodes"]:
+            if repo["name"] in SKIP_REPOS:
+                continue
             for edge in repo["languages"]["edges"]:
                 name = edge["node"]["name"]
                 totals[name] += edge["size"]

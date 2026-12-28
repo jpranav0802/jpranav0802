@@ -48,7 +48,7 @@ def build_sections():
     sections.append(("Contact", [
         ("Email", "jpranav08@gmail.com", ACCENT),
         ("Instagram", "@jpranav08", ACCENT),
-        ("LinkedIn", "pranav-jain-10a616276", ACCENT),
+        ("LinkedIn", "pranavjain08", ACCENT),
     ]))
 
     sections.append(("GitHub Stats", [
