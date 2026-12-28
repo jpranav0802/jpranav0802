@@ -1,32 +1,32 @@
 [
   {
-    "name": "JavaScript",
-    "color": "#f1e05a",
-    "percent": 69.2
-  },
-  {
     "name": "TypeScript",
     "color": "#3178c6",
-    "percent": 22.8
+    "percent": 72.1
   },
   {
     "name": "Jupyter Notebook",
     "color": "#DA5B0B",
-    "percent": 3.5
+    "percent": 10.9
   },
   {
     "name": "Vue",
     "color": "#41b883",
-    "percent": 2.2
+    "percent": 6.9
   },
   {
     "name": "Python",
     "color": "#3572A5",
-    "percent": 0.6
+    "percent": 3.4
   },
   {
     "name": "Rust",
     "color": "#dea584",
-    "percent": 0.6
+    "percent": 2.0
+  },
+  {
+    "name": "CSS",
+    "color": "#663399",
+    "percent": 1.7
   }
 ]
