@@ -2,8 +2,13 @@ name: Refresh contribution graph
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "0 5 * * *"   # once a day
+    - cron: "23 * * * *"  # every hour
   workflow_dispatch: {}
+
+# Never let two refreshes run at the same time.
+concurrency:
+  group: refresh-profile
 
 permissions:
   contents: write
@@ -34,7 +39,24 @@ jobs:
           GH_USERNAME: ${{ github.repository_owner }}
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
       - run: python tools/render_panel.py
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      # The hourly runs save only when a picture really changed.
+      - id: check
+        run: |
+          if git diff --quiet -- graph.svg sysinfo.svg; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Hourly saves belong to the bot, so they never count as my contributions.
+      # Without this, each save would change the graph and cause another save.
+      - if: github.event.schedule != '0 5 * * *' && steps.check.outputs.changed == 'true'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          commit_message: "auto: hourly refresh [skip ci]"
+          file_pattern: "assets/*.json graph.svg sysinfo.svg"
+      - if: github.event.schedule == '0 5 * * *'
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "auto: refresh contribution graph and stats [skip ci]"
           file_pattern: "assets/*.json graph.svg sysinfo.svg"
