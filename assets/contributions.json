@@ -1,6 +1,6 @@
 {
   "username": "jpranav0802",
-  "pulled_at": "2026-12-29T21:15:41.424831+00:00",
+  "pulled_at": "2026-12-30T01:54:21.240685+00:00",
   "days": [
     {
       "date": "2025-12-28",
@@ -1620,7 +1620,7 @@
     {
       "date": "2026-11-16",
       "count": 13,
-      "level": 4
+      "level": 2
     },
     {
       "date": "2026-11-17",
@@ -1825,20 +1825,25 @@
     {
       "date": "2026-12-27",
       "count": 11,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-12-28",
       "count": 16,
-      "level": 4
+      "level": 3
     },
     {
       "date": "2026-12-29",
-      "count": 15,
+      "count": 26,
       "level": 4
+    },
+    {
+      "date": "2026-12-30",
+      "count": 0,
+      "level": 0
     }
   ],
-  "total": 271,
+  "total": 282,
   "current_streak": 14,
   "longest_streak": 89,
   "busiest_weekday": "Saturday"

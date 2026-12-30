@@ -2,22 +2,22 @@
   {
     "name": "TypeScript",
     "color": "#3178c6",
-    "percent": 71.5
+    "percent": 70.0
   },
   {
     "name": "Jupyter Notebook",
     "color": "#DA5B0B",
-    "percent": 10.8
+    "percent": 10.6
   },
   {
     "name": "Vue",
     "color": "#41b883",
-    "percent": 6.8
+    "percent": 6.7
   },
   {
     "name": "Python",
     "color": "#3572A5",
-    "percent": 4.2
+    "percent": 6.0
   },
   {
     "name": "Rust",
@@ -27,6 +27,6 @@
   {
     "name": "CSS",
     "color": "#663399",
-    "percent": 1.6
+    "percent": 1.7
   }
 ]
